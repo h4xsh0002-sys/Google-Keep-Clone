@@ -1,8 +1,12 @@
+*{  
+  text-decoration: none;
+}
+
 .layout {
   display: flex;
   flex-direction: row;
   width: 100%;
-  min-height: 100vh;
+  text-decoration: none;
 }
 
 
@@ -16,6 +20,7 @@
   padding-top: 25px;
   box-sizing: border-box;
   color: #ffffff;
+  text-decoration: none;
 }
 
 
@@ -27,6 +32,7 @@
   padding-top: 15px;
   box-sizing: border-box;
   color: #ffffff;
+  text-decoration: none;
 }
 
 
@@ -53,13 +59,18 @@
   font-size: 14px;
   font-weight: 500;
 }
-
+#ico{
+  text-decoration: none;
+  color: #ffffff;
+}
 
 .main {
   flex: 1;
-  min-width: 0;                       
+  min-width: 0;                    
 }
-
+.routes{
+  margin-top: 10%;
+}
 .no {
   width: 90%;
   max-width: 600px;

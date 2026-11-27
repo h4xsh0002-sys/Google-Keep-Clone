@@ -1,9 +1,12 @@
 import { useState } from 'react'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+//comonents
 import Navbar from './components/Navbar';
 import Side from "./components/Side";
 
-
+//css 
 import './App.css'
+
 
 function App() {
   const [isOpen, setIsOpen] = useState(false)
@@ -11,7 +14,8 @@ function App() {
     <>
       <Navbar onToggle={() => setIsOpen(!isOpen)} />
       <Side isOpen={isOpen} />
-      
+
+     
     </>
   )
 }
