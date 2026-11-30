@@ -18,15 +18,45 @@ export default function Side({ isOpen }) {
     return saved ? JSON.parse(saved) : [];
   });
 
+  const [trash, setTrash] = useState(() => {
+    const saved = localStorage.getItem("trash");
+    return saved ? JSON.parse(saved) : [];
+  });
+
   useEffect(() => {
     localStorage.setItem("notes", JSON.stringify(notes));
   }, [notes]);
 
+  useEffect(() => {
+    localStorage.setItem("trash", JSON.stringify(trash));
+  }, [trash]);
+
   const addNote = () => {
     if (text.trim() === "") return;
-    setNotes([...notes, { id: Date.now(), text: text }]);
+    const now = Date.now();
+    setNotes([...notes, { id: now, text: text, createdAt: now, updatedAt: now }]);
     setText("");
   };
+
+  const handleDelete = (id) => {
+    const note = notes.find((n) => n.id === id);
+    if (!note) return;
+    setNotes(notes.filter((n) => n.id !== id));
+    setTrash([...trash, { ...note, deletedAt: Date.now() }]);
+  };
+
+  const handleRestore = (id) => {
+    const note = trash.find((n) => n.id === id);
+    if (!note) return;
+    const { deletedAt, ...restored } = note;
+    setTrash(trash.filter((n) => n.id !== id));
+    setNotes([...notes, restored]);
+  };
+
+  const handleDeleteForever = (id) => {
+    setTrash(trash.filter((n) => n.id !== id));
+  };
+
   return (
     <div className="layout">
 
@@ -104,11 +134,23 @@ export default function Side({ isOpen }) {
 
         <div className="routes">
           <Routes>
-            <Route path="/" element={<Notes notes={notes} />} />
+            <Route
+              path="/"
+              element={<Notes notes={notes} onDelete={handleDelete} />}
+            />
             <Route path="/reminders" element={<Reminders />} />
             <Route path="/editLabels" element={<EditLabels />} />
             <Route path="/archive" element={<Archive />} />
-            <Route path="/trash" element={<Trash />} />
+            <Route
+              path="/trash"
+              element={
+                <Trash
+                  trash={trash}
+                  onRestore={handleRestore}
+                  onDeleteForever={handleDeleteForever}
+                />
+              }
+            />
           </Routes>
         </div>
       </div>

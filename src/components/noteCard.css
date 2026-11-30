@@ -11,11 +11,23 @@
 
 .card p {
   margin: 0;
+  font-family: "Google Sans Text", "Google Sans", Roboto, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.card-date {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #9aa0a6;
 }
 
 .card-actions {
   display: flex;
   justify-content: flex-end;
+  gap: 14px;
+  margin-top: 10px;
 }
 
 .card-icon {
@@ -25,4 +37,11 @@
 
 .card-icon:hover {
   color: #ffffff;
+}
+
+/* cards inside the Trash page */
+.trash .card {
+  width: 100%;
+  margin-left: 0;
+  box-sizing: border-box;
 }
