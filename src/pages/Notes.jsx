@@ -1,13 +1,23 @@
 import React from 'react'
 import { Icon } from "@iconify/react";
+import NoteCard from "../components/NoteCard";
 import './pages.css';
 
-export default function Notes() {
-  return (
-    <div class="mid">
-      <Icon id='in' icon="boxicons:light-bulb" />
-      <p>Notes you add appear here</p>
+export default function Notes({ notes = [] }) {
+  if (notes.length === 0) {
+    return (
+      <div className="mid">
+        <Icon id="in" icon="boxicons:light-bulb" />
+        <p>Notes you add appear here</p>
+      </div>
+    )
+  }
 
+  return (
+    <div className="cards">
+      {notes.map((note) => (
+        <NoteCard key={note.id} text={note.text} />
+      ))}
     </div>
   )
 }

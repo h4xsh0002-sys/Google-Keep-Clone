@@ -1,0 +1,28 @@
+.card {
+  width: 45%;
+  padding: 12px;
+  border: 1px solid #57595b;
+  border-radius: 6px;
+  background: transparent;
+  word-wrap: break-word;
+  margin-left: 28%;
+  color: white;
+}
+
+.card p {
+  margin: 0;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.card-icon {
+  cursor: pointer;
+  color: #9aa0a6;
+}
+
+.card-icon:hover {
+  color: #ffffff;
+}

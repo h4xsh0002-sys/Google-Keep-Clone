@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useState, useEffect } from 'react'
 //comonents
 import Navbar from './components/Navbar';
 import Side from "./components/Side";
@@ -9,6 +8,9 @@ import './App.css'
 
 
 function App() {
+
+
+
   const [isOpen, setIsOpen] = useState(false)
   return (
     <>

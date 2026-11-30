@@ -94,8 +94,7 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 40px;
-  margin-top: 30px;
+  gap: 100px;
   padding: 10px;
 }
 
@@ -109,7 +108,6 @@
   height: 250px;
 }
 #tr{
-  margin-top: 20%;
   font-size: 22px;
 }
 #trash-icon{

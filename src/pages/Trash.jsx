@@ -17,4 +17,12 @@ export default function Trash() {
   </div>
 </div>
   )
+
+  return (
+    <div className="cards">
+      {notes.map((note) => (
+        <NoteCard key={note.id} text={note.text} />
+      ))}
+    </div>
+  )
 }
