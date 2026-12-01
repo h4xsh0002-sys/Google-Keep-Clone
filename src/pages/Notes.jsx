@@ -3,7 +3,7 @@ import { Icon } from "@iconify/react";
 import NoteCard from "../components/NoteCard";
 import './pages.css';
 
-export default function Notes({ notes = [], onDelete }) {
+export default function Notes({ notes = [], onDelete, onArchive }) {
   if (notes.length === 0) {
     return (
       <div className="mid">
@@ -20,8 +20,8 @@ export default function Notes({ notes = [], onDelete }) {
           key={note.id}
           id={note.id}
           text={note.text}
-          createdAt={note.createdAt}
           onDelete={onDelete}
+          onArchive={onArchive}
         />
       ))}
     </div>

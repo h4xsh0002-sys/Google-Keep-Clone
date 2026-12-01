@@ -1,12 +1,36 @@
 import React from 'react'
 import { Icon } from "@iconify/react";
+import NoteCard from "../components/NoteCard";
 import './pages.css';
 
-export default function Archive() {
+export default function Archive({ archive = [], onArchive, onDelete, onUnarchive }) {
+  
   return (
-    <div class="mid">
-        <Icon id='in' icon="boxicons:archive-arrow-down" width="25" height="25" />
-      <p>Your archived notes appear here</p>
-    </div>
+    <div>
+    {
+      archive.length === 0 ? (
+        <div className="mid">
+          <Icon id='in' icon="boxicons:archive-arrow-down" width="25" height="25" />
+          <p>Your archived notes appear here</p>
+        </div>
+      ) : (
+        <div className="cards">
+          {archive.map((note) => (
+            <NoteCard
+              key={note.id}
+              id={note.id}
+              text={note.text}
+              createdAt={note.createdAt}
+              archivedAt={note.archivedAt}
+              isArchive={true}
+              onArchive={onArchive}
+              onDelete={onDelete}
+              onUnarchive={handleUnarchive}
+            />
+          ))}
+        </div>
+      )
+    }
+   </div>
   )
 }

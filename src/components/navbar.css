@@ -46,7 +46,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  flex: 1;                        /* takes the free space, shrinks on small screens */
+  flex: 1;                     
   min-width: 0;
   max-width: 720px;
   height: 48px;

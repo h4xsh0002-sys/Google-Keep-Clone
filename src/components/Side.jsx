@@ -23,6 +23,11 @@ export default function Side({ isOpen }) {
     return saved ? JSON.parse(saved) : [];
   });
 
+  const [archive, setArchive] = useState(() => {
+    const saved = localStorage.getItem("archive");
+    return saved ? JSON.parse(saved) : [];
+  });
+
   useEffect(() => {
     localStorage.setItem("notes", JSON.stringify(notes));
   }, [notes]);
@@ -30,6 +35,10 @@ export default function Side({ isOpen }) {
   useEffect(() => {
     localStorage.setItem("trash", JSON.stringify(trash));
   }, [trash]);
+
+  useEffect(() => {
+    localStorage.setItem("archive", JSON.stringify(archive));
+  }, [archive]);
 
   const addNote = () => {
     if (text.trim() === "") return;
@@ -56,6 +65,19 @@ export default function Side({ isOpen }) {
   const handleDeleteForever = (id) => {
     setTrash(trash.filter((n) => n.id !== id));
   };
+  const handleArchive = (id) => {
+    const note = notes.find((n) => n.id === id);
+    if (!note) return;
+    setNotes(notes.filter((n) => n.id !== id));
+    setArchive([...archive, { ...note, archivedAt: Date.now() }]);
+  };
+  
+  const handleUnarchive = (id) => {
+    const note = archive.find((n) => n.id === id);
+    if (!note) return;
+    setArchive(archive.filter((n) => n.id !== id));
+    setNotes([...notes, { ...note, unarchivedAt: Date.now() }]);
+  }
 
   return (
     <div className="layout">
@@ -136,11 +158,12 @@ export default function Side({ isOpen }) {
           <Routes>
             <Route
               path="/"
-              element={<Notes notes={notes} onDelete={handleDelete} />}
+              element={<Notes notes={notes} onDelete={handleDelete} onArchive={handleArchive} />}
             />
             <Route path="/reminders" element={<Reminders />} />
             <Route path="/editLabels" element={<EditLabels />} />
-            <Route path="/archive" element={<Archive />} />
+            <Route
+             path="/archive" element={<Archive archive={archive} onArchive={handleArchive} />} />
             <Route
               path="/trash"
               element={

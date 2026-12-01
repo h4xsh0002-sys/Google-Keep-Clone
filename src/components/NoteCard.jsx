@@ -1,7 +1,7 @@
 import { Icon } from "@iconify/react";
 import "./noteCard.css";
 
-function NoteCard({ id, text, createdAt, onDelete, onRestore, onDeleteForever }) {
+function NoteCard({ id, text, createdAt, onDelete, onRestore, onDeleteForever, isArchive, onArchive, archivedAt  }) {
   return (
     <div className="card">
       <p>{text}</p>
@@ -13,6 +13,27 @@ function NoteCard({ id, text, createdAt, onDelete, onRestore, onDeleteForever })
       )}
 
       <div className="card-actions">
+        {!isArchive && (
+           <Icon
+           className="card-icon"
+            icon="boxicons:archive-arrow-down" width="20" 
+           height="20" 
+           title="Archive"
+           onClick={() => onArchive(id)}
+           />
+        )
+        }
+        {isArchive && (
+           <Icon
+           className="card-icon"
+            icon="ic:outline-unarchive" 
+            width="20" 
+           height="20" 
+           title="unarchive"
+           onClick={() => onArchive(id)}
+           />
+        )
+        }
         {onDelete && (
           <Icon
             className="card-icon"
