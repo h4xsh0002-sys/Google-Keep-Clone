@@ -1,11 +1,66 @@
+import { useState } from "react"
 import { Icon } from "@iconify/react";
 import "./noteCard.css";
 
-function NoteCard({ id, text, createdAt, onDelete, onRestore, onDeleteForever, isArchive, onArchive, archivedAt  }) {
-  return (
-    <div className="card">
-      <p>{text}</p>
+function NoteCard({ id, text, createdAt, onDelete, onRestore, onDeleteForever, isArchive, onArchive, onUnarchive, onEdit }) {
+   const [isEditing, setIsEditing] = useState(false);
+  const [draft, setDraft] = useState(text);
 
+  const saveEdit = () => {
+    onEdit(id, draft);
+    setIsEditing(false);
+  };
+
+  const cancelEdit = () => {
+    setDraft(text);
+    setIsEditing(false);
+  };
+  
+  return (
+    <div className="card" >
+      <div className="input">
+          {isEditing ? (
+            <input
+            className="put"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+            if (e.key === "Enter") saveEdit();
+            if (e.key === "Escape") cancelEdit();
+            }}
+           autoFocus
+          />
+          ) : (
+         <p>{text}</p>
+         )}
+
+
+        {onEdit && !isEditing && (
+        <Icon
+          className="card-icon"
+          icon="akar-icons:edit"
+          width="20"
+          height="20"
+          title="Edit"
+          onClick={() => setIsEditing(true)}
+        />
+      )}
+
+      {isEditing && (
+        <div className= "cross">
+          <Icon className="card-icon" icon="mdi:check"
+           width="20" height="20" 
+           title="Save"
+            onClick={saveEdit} />
+
+          <Icon className="card-icon" icon="mdi:close"
+           width="20" 
+           height="20" 
+           title="Cancel" 
+           onClick={cancelEdit} />
+        </div>
+      )}
+    </div>
       {createdAt && (
         <small className="card-date">
           {new Date(createdAt).toLocaleString()}
@@ -13,7 +68,8 @@ function NoteCard({ id, text, createdAt, onDelete, onRestore, onDeleteForever, i
       )}
 
       <div className="card-actions">
-        {!isArchive && (
+        
+        {!isArchive && onArchive &&  (
            <Icon
            className="card-icon"
             icon="boxicons:archive-arrow-down" width="20" 
@@ -29,8 +85,8 @@ function NoteCard({ id, text, createdAt, onDelete, onRestore, onDeleteForever, i
             icon="ic:outline-unarchive" 
             width="20" 
            height="20" 
-           title="unarchive"
-           onClick={() => onArchive(id)}
+           title="Unarchive"
+           onClick={() => onUnarchive(id)}
            />
         )
         }

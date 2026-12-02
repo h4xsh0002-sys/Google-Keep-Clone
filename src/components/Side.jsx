@@ -72,13 +72,21 @@ export default function Side({ isOpen }) {
     setArchive([...archive, { ...note, archivedAt: Date.now() }]);
   };
   
-  const handleUnarchive = (id) => {
+  const onUnarchive = (id) => {
     const note = archive.find((n) => n.id === id);
     if (!note) return;
-    setArchive(archive.filter((n) => n.id !== id));
-    setNotes([...notes, { ...note, unarchivedAt: Date.now() }]);
+    const { archivedAt, ...restored } = note;
+  setArchive(archive.filter((n) => n.id !== id));
+  setNotes([...notes, restored]);
   }
-
+  const handleEdit = (id, newText) => {
+  if (newText.trim() === "") return;
+  setNotes(
+    notes.map((n) =>
+      n.id === id ? { ...n, text: newText, updatedAt: Date.now() } : n
+    )
+  );
+};
   return (
     <div className="layout">
 
@@ -158,12 +166,26 @@ export default function Side({ isOpen }) {
           <Routes>
             <Route
               path="/"
-              element={<Notes notes={notes} onDelete={handleDelete} onArchive={handleArchive} />}
+              element={
+              <Notes 
+              notes={notes} 
+              onDelete={handleDelete}
+               onArchive={handleArchive}
+               onEdit= {handleEdit}
+                />}
             />
             <Route path="/reminders" element={<Reminders />} />
             <Route path="/editLabels" element={<EditLabels />} />
             <Route
-             path="/archive" element={<Archive archive={archive} onArchive={handleArchive} />} />
+             path="/archive" 
+             element={
+             <Archive
+              archive={archive}
+               onArchive={handleArchive}  
+             onUnarchive= {onUnarchive}
+             />
+             }
+             />
             <Route
               path="/trash"
               element={

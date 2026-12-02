@@ -3,7 +3,7 @@ import { Icon } from "@iconify/react";
 import NoteCard from "../components/NoteCard";
 import './pages.css';
 
-export default function Archive({ archive = [], onArchive, onDelete, onUnarchive }) {
+export default function Archive({ archive = [], onArchive, onUnarchive, onDelete }) {
   
   return (
     <div>
@@ -25,7 +25,7 @@ export default function Archive({ archive = [], onArchive, onDelete, onUnarchive
               isArchive={true}
               onArchive={onArchive}
               onDelete={onDelete}
-              onUnarchive={handleUnarchive}
+              onUnarchive={onUnarchive}
             />
           ))}
         </div>

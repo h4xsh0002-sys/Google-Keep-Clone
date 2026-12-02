@@ -4,10 +4,10 @@ import './pages.css';
 
 export default function EditLabels() {
   return (
-    <div class="form">
+    <div className="form">
       <form>
         <p id="ed">Edit labels</p>
-        <div class="im">
+        <div className="im">
          <Icon id="fif" icon="akar-icons:plus" />
         <Icon id="fif" icon="akar-icons:cross" />
         <input id="ip" type="text" placeholder='Create new label' />
